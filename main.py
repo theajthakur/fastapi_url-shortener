@@ -1,10 +1,12 @@
+from dotenv import load_dotenv
+load_dotenv()
 from fastapi import FastAPI
 from api.router import api_router   # Custom File Router Path
 import uvicorn
-from dotenv import load_dotenv
-load_dotenv()
+
 from utils.database import Base, engine
 from utils.models import ShortURL
+
 Base.metadata.create_all(bind=engine)
 
 app = FastAPI(title="URL Shortener")
