@@ -1,4 +1,5 @@
 from fastapi import APIRouter, Depends, HTTPException
+from fastapi.responses import RedirectResponse
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
@@ -26,7 +27,7 @@ async def process_short_url(
                 detail="Short URL not found"
             )
 
-        return url
+        return RedirectResponse(url=url.original_url)
 
     except HTTPException:
         # Re-raise FastAPI exceptions unchanged
