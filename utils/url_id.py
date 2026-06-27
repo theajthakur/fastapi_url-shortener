@@ -1,7 +1,6 @@
-import random
+import secrets
 import string
 
-def Generate_id():
+def Generate_id(length:int=5):
     chars = string.ascii_letters + string.digits  # a-zA-Z0-9
-    random_id = ''.join(random.choices(chars, k=5))
-    return random_id
+    return ''.join(secrets.choice(chars)for _ in range(length))
