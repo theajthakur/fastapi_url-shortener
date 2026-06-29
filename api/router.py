@@ -1,6 +1,6 @@
 from fastapi import APIRouter
 
-from api.endpoints import shorten, redirect
+from api.endpoints import shorten, redirect, analytics
 
 api_router = APIRouter()
 
@@ -12,4 +12,9 @@ api_router.include_router(
 
 api_router.include_router(
     redirect.router,
+)
+
+api_router.include_router(
+    analytics.router,
+    prefix="/analytics"
 )

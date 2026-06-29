@@ -1,8 +1,8 @@
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker, DeclarativeBase
-import os
+from utils.config import getEnv
 
-DATABASE_URL = os.getenv("DATABASE_URL")
+DATABASE_URL=getEnv("DATABASE_URL")
 
 if not DATABASE_URL:
     raise ValueError(

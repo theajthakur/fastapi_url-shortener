@@ -5,7 +5,7 @@ from utils.url_id import Generate_id
 from utils.database import get_db
 from sqlalchemy.orm import Session
 from utils.utility import url_validator
-import os
+from utils.config import getEnv
 
 class URLRequest(BaseModel):
     url: str
@@ -26,7 +26,7 @@ async def shorten_url(data:URLRequest, db:Session=Depends(get_db)):
     db.refresh(url)
     return {
         "message": "Short URL created",
-        "short_code": f"{os.getenv("SHORT_DOMAIN","https://bit.ly/")}/{short_code}",
+        "short_code": f"{getEnv("SHORT_DOMAIN","https://bit.ly/")}/{short_code}",
         "original_url": data.url,
     }
 @router.get("/")
