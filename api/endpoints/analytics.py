@@ -1,5 +1,5 @@
 from fastapi import APIRouter, Depends
-from sqlalchemy import select
+from sqlalchemy import select, update
 from utils.database import get_db
 from utils.models import ShortURL
 from typing import Union
@@ -21,5 +21,23 @@ def urlCount(
             raise HTTPException(status_code=404, detail="Short code not found")
         return {
             "status":"success",
-            "clickCount":data.clickCount
+            "clickCount":data.click_count
         }
+
+def add_count(
+        short_code:str,
+        db : Session
+    ) -> int:
+    stmt = (
+        update(ShortURL)
+        .where(ShortURL.short_code == short_code)
+        .values(click_count=ShortURL.click_count + 1) # Atomic increment in DB
+    )
+    
+    # 2. Execute the statement
+    result = db.execute(stmt)
+    
+    # 3. Commit to save changes
+    db.commit()
+    
+    return result.rowcount > 0
