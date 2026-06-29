@@ -29,10 +29,6 @@ async def process_short_url(
 
         return RedirectResponse(url=url.original_url)
 
-    except HTTPException:
-        # Re-raise FastAPI exceptions unchanged
-        raise
-
     except Exception as e:
         raise HTTPException(
             status_code=500,
