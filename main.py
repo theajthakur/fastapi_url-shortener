@@ -1,24 +1,39 @@
-from fastapi import FastAPI
-from api.router import api_router   # Custom File Router Path
+from contextlib import asynccontextmanager
+
 import uvicorn
+from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+
+from api.router import api_router
+from services.redis_cron import scheduler, start_scheduler
 from utils.config import settings
-app = FastAPI(title="URL Shortener")
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    start_scheduler()
+    yield
+    scheduler.shutdown()
+
+
+app = FastAPI(
+    title="URL Shortener",
+    lifespan=lifespan,
+)
 
 app.include_router(api_router)
 
-origins = [
-    "http://localhost:3000",
-    "https://gtamodi.vercel.app",
-]
-
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=origins,
+    allow_origins=[
+        "http://localhost:3000",
+        "https://gtamodi.vercel.app",
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
 
 if __name__ == "__main__":
     uvicorn.run(

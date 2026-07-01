@@ -1,3 +1,5 @@
 runtime: python313
 
+service: shortener
+
 entrypoint: uvicorn main:app --host 0.0.0.0 --port $PORT

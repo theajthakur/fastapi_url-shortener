@@ -1,5 +1,4 @@
 from fastapi import APIRouter
-
 from api.endpoints import shorten, redirect, analytics
 
 api_router = APIRouter()
