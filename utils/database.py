@@ -1,8 +1,8 @@
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
-from utils.config import getEnv
+from utils.config import settings
 
-DATABASE_URL=getEnv("DATABASE_URL")
+DATABASE_URL=str(settings.DATABASE_URL)
 
 if not DATABASE_URL:
     raise ValueError(
@@ -10,9 +10,6 @@ if not DATABASE_URL:
     )
 
 connect_args = {}
-
-if DATABASE_URL.startswith("sqlite"):
-    connect_args["check_same_thread"] = False
 
 engine = create_engine(
     DATABASE_URL,
