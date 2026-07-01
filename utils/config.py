@@ -1,6 +1,6 @@
 # config.py
 from enum import Enum
-from pydantic import PostgresDsn, SecretStr
+from pydantic import PostgresDsn
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 class Environment(str, Enum):
