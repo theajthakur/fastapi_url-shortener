@@ -1,7 +1,9 @@
-import re
+from pydantic import HttpUrl, TypeAdapter, ValidationError
 
 def url_validator(url: str) -> bool:
-    url_pattern = re.compile(
-        r"^https?://(?:[-\w.]|%[\da-fA-F]{2})+(?::\d+)?(?:/[^\s]*)?$"
-    )
-    return bool(url_pattern.fullmatch(url))
+    ta = TypeAdapter(HttpUrl)
+    try:
+        ta.validate_python(url)
+        return True
+    except ValidationError:
+        return False
