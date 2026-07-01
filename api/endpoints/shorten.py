@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, status
 from pydantic import BaseModel
 from utils.models import ShortURL
 from utils.url_id import Generate_id
@@ -12,7 +12,7 @@ class URLRequest(BaseModel):
 
 router = APIRouter()
 
-@router.post("/")
+@router.post("/", status_code=status.HTTP_201_CREATED)
 async def shorten_url(data:URLRequest, db:Session=Depends(get_db)):
     short_code=Generate_id()
     if not url_validator(data.url):

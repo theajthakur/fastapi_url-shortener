@@ -33,6 +33,6 @@ async def process_short_url(
 
     except Exception as e:
         raise HTTPException(
-            status_code=500,
-            detail=f"Internal Server Error: {str(e)}"
+            status_code=404,
+            detail=f"URL Not Found"
         )

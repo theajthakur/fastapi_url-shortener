@@ -4,6 +4,10 @@ from api.endpoints import shorten, redirect, analytics
 
 api_router = APIRouter()
 
+@api_router.get("/")
+def greet():
+    return {"status": "healthy"}
+
 api_router.include_router(
     shorten.router,
     prefix="/short",
