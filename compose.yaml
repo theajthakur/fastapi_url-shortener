@@ -1,11 +1,22 @@
 services:
-  redis:
-    image: redis:7-alpine
+  fastapi:
+    build: .
+    container_name: fastapi
     ports:
-      - "6382:6379"
+      - "8000:8000"
+    depends_on:
+      - postgres
+      - redis
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@postgres:5432/shortener
+      REDIS_URL: redis://redis:6379/0
+    volumes:
+      - .:/app
+    restart: unless-stopped
 
   postgres:
     image: postgres:17
+    container_name: postgres
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
@@ -14,6 +25,14 @@ services:
       - "5435:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    container_name: redis
+    ports:
+      - "6382:6379"
+    restart: unless-stopped
 
 volumes:
   postgres_data:
